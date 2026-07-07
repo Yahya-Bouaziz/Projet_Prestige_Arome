@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige d'Arome | L'Excellence du Parfum</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Prestige d'Arome</div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#shop">Produits</a></li>
+            <li><a href="#admin">Commandes</a></li>
+        </ul>
+        <div class="cart-icon" id="cart-toggle">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Upgrade Your Scent</h1>
+            <p>Découvrez notre collection de parfums luxueux. Une signature olfactive unique pour une allure prestigieuse.</p>
+            <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView()">Acheter Maintenant</button>
+        </div>
+        <img src="perfume1_1776267822191.png" alt="Noir Éclat Hero" class="hero-img" id="hero-img">
+    </section>
+
+    <!-- Products Section -->
+    <section class="shop-section" id="shop">
+        <h2 class="section-title">Nos Fragrances</h2>
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Votre Panier</h2>
+            <span class="close-cart" id="close-cart"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-value">0.000 TND</span>
+            </div>
+            <button class="btn-checkout" id="checkout-btn">Passer la Commande</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <span class="close-cart" style="position: absolute; right: 2rem; top: 1.5rem;" id="close-modal"><i class="fas fa-times"></i></span>
+            <h2>Informations de Commande</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="name">Nom Complet</label>
+                    <input type="text" id="name" required placeholder="Ex: Ahmed Ben Salah">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" required placeholder="Ex: 55 123 456">
+                </div>
+                <div class="form-group">
+                    <label for="address">Adresse de Livraison</label>
+                    <input type="text" id="address" required placeholder="Ex: Avenue Habib Bourguiba, Tunis">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Confirmer la Commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Section (Simple Order View) -->
+    <section class="admin-section" id="admin">
+        <h2 class="section-title">Gestion des Commandes</h2>
+        <div style="overflow-x: auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Produits</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-body">
+                    <!-- Orders will be loaded via JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
